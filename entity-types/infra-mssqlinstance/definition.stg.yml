@@ -288,20 +288,27 @@ synthesis:
       tags:
         otel.library.name:
           entityTagName: instrumentation.name
+          ttl: PT10M
         otel.library.version:
           entityTagNames: [instrumentation.version,test]
+          ttl: PT10M
         server.address:
           entityTagNames: [server.address,endpoint]
+          ttl: PT10M
         server.port:
           entityTagName: server.port
+          ttl: PT10M
         db.query.comment_tags.nr_service_guid:
           entityTagName: nr_service_guid
           multiValue: true
+          ttl: PT10M
         aliases:
           entityTagName: alias
           multiValue: true
+          ttl: PT10M
         host.name:
           entityTagName: host.name
+          ttl: PT10M
 
 
     # NR fork receiver with sqlserver.target.host present — uses server.address:server.port as composite identifier
@@ -334,19 +341,26 @@ synthesis:
       tags:
         otel.library.name:
           entityTagName: instrumentation.name
+          ttl: PT10M
         instrumentation.provider:
           entityTagName: instrumentation.provider
+          ttl: PT10M
         server.address:
           entityTagNames: [server.address,endpoint]
+          ttl: PT10M
         server.port:
           entityTagName: server.port
+          ttl: PT10M
         otel.library.version:
           entityTagName: instrumentation.version
+          ttl: PT10M
         host.name:
           entityTagName: host.name
+          ttl: PT10M
         aliases:
           entityTagName: alias
           multiValue: true
+          ttl: PT10M
 
     # NR fork receiver with sqlserver.target.host present — uses server.address:server.port as composite identifier
     - ruleName: infra_mssqlinstance_host_name_logs_nrfork_sql_host_name
@@ -378,18 +392,25 @@ synthesis:
       tags:
         otel.library.name:
           entityTagName: instrumentation.name
+          ttl: PT10M
         instrumentation.provider:
           entityTagName: instrumentation.provider
+          ttl: PT10M
         server.address:
           entityTagNames: [server.address]
+          ttl: PT10M
         server.port:
           entityTagName: server.port
+          ttl: PT10M
         db.namespace:
           entityTagName: database.name
+          ttl: PT10M
         otel.library.version:
           entityTagName: instrumentation.version
+          ttl: PT10M
         host.name:
           entityTagName: host.name
+          ttl: PT10M
 
     # sqlqueryreceiver with composite identifier server.address:server.port
     - ruleName: infra_mssqlinstance_metrics_sqlqueryreceiver_composite
@@ -445,12 +466,16 @@ synthesis:
       tags:
         otel.library.name:
           entityTagName: instrumentation.name
+          ttl: P1D
         otel.library.version:
           entityTagName: instrumentation.version
+          ttl: P1D
         server.address:
           entityTagNames: [server.address, endpoint]
+          ttl: P1D
         server.port:
           entityTagName: server.port
+          ttl: P1D
 
     # Curated custom events from sql_query receiver (custom NRDB event types via
     # newrelic.event.type): "Sqlserver" is a reserved eventType prefix for this purpose —
@@ -476,12 +501,16 @@ synthesis:
       tags:
         otel.library.name:
           entityTagName: instrumentation.name
+          ttl: P1D
         otel.library.version:
           entityTagName: instrumentation.version
+          ttl: P1D
         server.address:
           entityTagNames: [server.address, endpoint]
+          ttl: P1D
         server.port:
           entityTagName: server.port
+          ttl: P1D
 
 
 goldenTags:

@@ -1,0 +1,14 @@
+executionsPerSecond:
+  goldenMetric: executionsPerSecond
+  unit: OPERATIONS_PER_SECOND
+  title: Executions per second
+
+sessionCount:
+  goldenMetric: sessionCount
+  unit: COUNT
+  title: Active sessions
+
+enqueueDeadlocks:
+  goldenMetric: enqueueDeadlocks
+  unit: OPERATIONS_PER_SECOND
+  title: Deadlocks per second

@@ -1,0 +1,112 @@
+connections:
+  title: Connections
+  unit: COUNT
+  queries:
+    newRelic:
+      select: average(stats.connections)
+      from: MssqlInstanceSample
+      eventId: entityGuid
+      eventName: entityName
+    opentelemetry:
+      select: average(sqlserver.user.connection.count)
+      from: Metric
+      where: metricName IN ('sqlserver.stats.connections', 'sqlserver.user.connection.count')
+bufferCacheHitRatio:
+  title: Buffer cache hit ratio
+  unit: PERCENTAGE
+  queries:
+    newRelic:
+      select: average(system.bufferPoolHitPercent)
+      from: MssqlInstanceSample
+      eventId: entityGuid
+      eventName: entityName
+    opentelemetry:
+      select: average(sqlserver.instance.buffer_pool_hit_percent or sqlserver.page.buffer_cache.hit_ratio)
+      from: Metric
+      where: metricName IN ('sqlserver.instance.buffer_pool_hit_percent', 'sqlserver.page.buffer_cache.hit_ratio')
+batchRequestsPerSecond:
+  title: Batch requests per second
+  unit: OPERATIONS_PER_SECOND
+  queries:
+    newRelic:
+      select: average(bufferpool.batchRequestsPerSecond)
+      from: MssqlInstanceSample
+      eventId: entityGuid
+      eventName: entityName
+    opentelemetry:
+      select: average(sqlserver.batch.request.rate)
+      from: Metric
+pageLifeExpectancy:
+  title: Page life expectancy
+  unit: SECONDS
+  queries:
+    newRelic:
+      select: average(bufferpool.pageLifeExpectancyInMilliseconds) / 1000
+      from: MssqlInstanceSample
+      eventId: entityGuid
+      eventName: entityName
+    opentelemetry:
+      select: average(sqlserver.page.life_expectancy)
+      from: Metric
+sqlCompilationsPerSecond:
+  title: SQL compilations per second
+  unit: OPERATIONS_PER_SECOND
+  queries:
+    newRelic:
+      select: average(stats.sqlCompilationsPerSecond)
+      from: MssqlInstanceSample
+      eventId: entityGuid
+      eventName: entityName
+    opentelemetry:
+      select: average(sqlserver.batch.sql_compilation.rate)
+      from: Metric
+transactionsPerSecond:
+  title: Transactions per second
+  unit: OPERATIONS_PER_SECOND
+  queries:
+    newRelic:
+      select: average(instance.transactionsPerSecond)
+      from: MssqlInstanceSample
+      eventId: entityGuid
+      eventName: entityName
+    opentelemetry:
+      select: average(sqlserver.transaction.rate)
+      from: Metric
+lockWaitsPerSecond:
+  title: Lock waits per second
+  unit: OPERATIONS_PER_SECOND
+  queries:
+    newRelic:
+      select: average(stats.lockWaitsPerSecond)
+      from: MssqlInstanceSample
+      eventId: entityGuid
+      eventName: entityName
+    opentelemetry:
+      select: average(sqlserver.lock.wait.rate)
+      from: Metric
+# gated: sqlserver.deadlock.rate is disabled by default in the receiver; enabled via std_config.
+deadlocksPerSecond:
+  title: Deadlocks per second
+  unit: OPERATIONS_PER_SECOND
+  queries:
+    newRelic:
+      select: average(stats.deadlocksPerSecond)
+      from: MssqlInstanceSample
+      eventId: entityGuid
+      eventName: entityName
+    opentelemetry:
+      select: average(sqlserver.deadlock.rate)
+      from: Metric
+# gated: sqlserver.processes.blocked is disabled by default in the receiver; enabled via std_config.
+blockedProcesses:
+  title: Blocked processes
+  unit: COUNT
+  queries:
+    newRelic:
+      select: average(instance.blockedProcessesCount)
+      from: MssqlInstanceSample
+      eventId: entityGuid
+      eventName: entityName
+    opentelemetry:
+      select: average(sqlserver.processes.blocked)
+      from: Metric
