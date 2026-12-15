@@ -1,0 +1,12 @@
+activeConnections:
+  goldenMetric: activeConnections
+  unit: COUNT
+  title: Connections
+commitsPerSecond:
+  goldenMetric: commitsPerSecond
+  unit: OPERATIONS_PER_SECOND
+  title: Commits per second
+deadRows:
+  goldenMetric: deadRows
+  unit: COUNT
+  title: Dead rows

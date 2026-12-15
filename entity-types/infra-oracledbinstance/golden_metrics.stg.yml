@@ -1,0 +1,139 @@
+sessionCount:
+  title: Active sessions
+  unit: COUNT
+  queries:
+    opentelemetry:
+      select: sum(oracledb.sessions.usage)
+      from: Metric
+      where: metricName = 'oracledb.sessions.usage'
+    newRelic:
+      select: latest(db.sessionCount)
+      from: OracleDatabaseSample
+      eventId: entityGuid
+      eventName: entityName
+
+executionsPerSecond:
+  title: Executions per second
+  unit: OPERATIONS_PER_SECOND
+  queries:
+    opentelemetry:
+      select: rate(sum(oracledb.executions), 1 second)
+      from: Metric
+      where: metricName = 'oracledb.executions'
+    newRelic:
+      select: average(db.executionsPerSecond)
+      from: OracleDatabaseSample
+      eventId: entityGuid
+      eventName: entityName
+
+logicalReads:
+  title: Logical reads per second
+  unit: OPERATIONS_PER_SECOND
+  queries:
+    opentelemetry:
+      select: rate(sum(oracledb.logical_reads), 1 second)
+      from: Metric
+      where: metricName = 'oracledb.logical_reads'
+    newRelic:
+      select: average(db.logicalReadsPerSecond)
+      from: OracleDatabaseSample
+      eventId: entityGuid
+      eventName: entityName
+
+physicalReads:
+  title: Physical reads per second
+  unit: OPERATIONS_PER_SECOND
+  queries:
+    opentelemetry:
+      select: rate(sum(oracledb.physical_reads), 1 second)
+      from: Metric
+      where: metricName = 'oracledb.physical_reads'
+    newRelic:
+      select: average(disk.reads)
+      from: OracleDatabaseSample
+      eventId: entityGuid
+      eventName: entityName
+
+userCommits:
+  title: User commits per second
+  unit: OPERATIONS_PER_SECOND
+  queries:
+    opentelemetry:
+      select: rate(sum(oracledb.user_commits), 1 second)
+      from: Metric
+      where: metricName = 'oracledb.user_commits'
+    newRelic:
+      select: average(db.userCommitsPerSecond)
+      from: OracleDatabaseSample
+      eventId: entityGuid
+      eventName: entityName
+
+enqueueDeadlocks:
+  title: Deadlocks per second
+  unit: OPERATIONS_PER_SECOND
+  queries:
+    opentelemetry:
+      select: rate(sum(oracledb.enqueue_deadlocks), 1 second)
+      from: Metric
+      where: metricName = 'oracledb.enqueue_deadlocks'
+    newRelic:
+      select: average(db.enqueueDeadlocksPerSecond)
+      from: OracleDatabaseSample
+      eventId: entityGuid
+      eventName: entityName
+
+hostCpuUtilization:
+  title: Host CPU utilization
+  unit: PERCENTAGE
+  queries:
+    opentelemetry:
+      select: average(oracledb.host.cpu.utilization)
+      from: Metric
+      where: metricName = 'oracledb.host.cpu.utilization'
+    newRelic:
+      select: average(db.hostCpuUtilization)
+      from: OracleDatabaseSample
+      eventId: entityGuid
+      eventName: entityName
+
+bufferCacheHitRatio:
+  title: Buffer cache hit ratio
+  unit: PERCENTAGE
+  queries:
+    opentelemetry:
+      select: average(oracledb.buffer_cache.utilization)
+      from: Metric
+      where: metricName = 'oracledb.buffer_cache.utilization'
+    newRelic:
+      select: average(memory.bufferCacheHitRatio)
+      from: OracleDatabaseSample
+      eventId: entityGuid
+      eventName: entityName
+
+databaseCpuUtilization:
+  title: Database CPU time ratio
+  unit: PERCENTAGE
+  queries:
+    opentelemetry:
+      select: average(oracledb.database.cpu.utilization)
+      from: Metric
+      where: metricName = 'oracledb.database.cpu.utilization'
+    newRelic:
+      select: average(db.cpuTimeRatio)
+      from: OracleDatabaseSample
+      eventId: entityGuid
+      eventName: entityName
+
+databaseWaitUtilization:
+  title: Database wait time ratio
+  unit: PERCENTAGE
+  queries:
+    opentelemetry:
+      select: average(oracledb.database.wait.utilization)
+      from: Metric
+      where: metricName = 'oracledb.database.wait.utilization'
+    newRelic:
+      select: average(db.waitTimeRatio)
+      from: OracleDatabaseSample
+      eventId: entityGuid
+      eventName: entityName

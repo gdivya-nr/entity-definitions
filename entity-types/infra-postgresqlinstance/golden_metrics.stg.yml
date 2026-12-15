@@ -1,0 +1,135 @@
+buffersWrittenByBackend:
+  title: Buffers written by backend
+  unit: PAGES_PER_SECOND
+  queries:
+    newRelic:
+      select: average(bgwriter.buffersWrittenByBackendPerSecond)
+      from: PostgresqlInstanceSample
+      eventId: entityGuid
+      eventName: entityName
+    opentelemetry:
+      select: sum(postgresql.bgwriter.buffers.writes) / sum((endTimestamp - timestamp) / 1000)
+      from: Metric
+      where: source = 'backend'
+
+checkpointWriteDuration:
+  title: Checkpoint write time
+  unit: MS
+  queries:
+    newRelic:
+      select: average(bgwriter.checkpointWriteTimeInMillisecondsPerSecond)
+      from: PostgresqlInstanceSample
+      eventId: entityGuid
+      eventName: entityName
+    opentelemetry:
+      select: sum(postgresql.bgwriter.duration) / sum((endTimestamp - timestamp) / 1000)
+      from: Metric
+      where: type = 'write'
+
+bgwriterMaxwritten:
+  title: Background writer stops
+  unit: OPERATIONS_PER_SECOND
+  queries:
+    newRelic:
+      select: average(bgwriter.backgroundWriterStopsPerSecond)
+      from: PostgresqlInstanceSample
+      eventId: entityGuid
+      eventName: entityName
+    opentelemetry:
+      select: sum(postgresql.bgwriter.maxwritten) / sum((endTimestamp - timestamp) / 1000)
+      from: Metric
+
+activeConnections:
+  title: Connections
+  unit: COUNT
+  queries:
+    newRelic:
+      select: sum(db.connections)
+      from: PostgresqlDatabaseSample
+      eventId: entityGuid
+      eventName: entityName
+    opentelemetry:
+      select: sum(postgresql.backends)
+      from: Metric
+
+commitsPerSecond:
+  title: Commits per second
+  unit: OPERATIONS_PER_SECOND
+  queries:
+    newRelic:
+      select: sum(db.commitsPerSecond)
+      from: PostgresqlDatabaseSample
+      eventId: entityGuid
+      eventName: entityName
+    opentelemetry:
+      select: sum(postgresql.commits) / sum((endTimestamp - timestamp) / 1000)
+      from: Metric
+
+rollbacksPerSecond:
+  title: Rollbacks per second
+  unit: OPERATIONS_PER_SECOND
+  queries:
+    newRelic:
+      select: sum(db.rollbacksPerSecond)
+      from: PostgresqlDatabaseSample
+      eventId: entityGuid
+      eventName: entityName
+    opentelemetry:
+      select: sum(postgresql.rollbacks) / sum((endTimestamp - timestamp) / 1000)
+      from: Metric
+
+# gated: postgresql.deadlocks is disabled by default in the receiver; enabled via std_config.
+deadlocksPerSecond:
+  title: Deadlocks per second
+  unit: OPERATIONS_PER_SECOND
+  queries:
+    newRelic:
+      select: sum(db.deadlocksPerSecond)
+      from: PostgresqlDatabaseSample
+      eventId: entityGuid
+      eventName: entityName
+    opentelemetry:
+      select: sum(postgresql.deadlocks) / sum((endTimestamp - timestamp) / 1000)
+      from: Metric
+
+deadRows:
+  title: Dead rows
+  unit: COUNT
+  queries:
+    newRelic:
+      select: sum(table.deadRows)
+      from: PostgresqlTableSample
+      eventId: entityGuid
+      eventName: entityName
+    opentelemetry:
+      select: sum(postgresql.rows)
+      from: Metric
+      where: state = 'dead'
+
+# gated: postgresql.temp_files is disabled by default in the receiver; enabled via std_config.
+tempFilesCreated:
+  title: Temp files created per second
+  unit: OPERATIONS_PER_SECOND
+  queries:
+    newRelic:
+      select: sum(db.tempFilesCreatedPerSecond)
+      from: PostgresqlDatabaseSample
+      eventId: entityGuid
+      eventName: entityName
+    opentelemetry:
+      select: sum(postgresql.temp_files) / sum((endTimestamp - timestamp) / 1000)
+      from: Metric
+
+# gated: postgresql.sequential_scans is disabled by default in the receiver; enabled via std_config.
+sequentialScans:
+  title: Sequential scans
+  unit: OPERATIONS_PER_SECOND
+  queries:
+    newRelic:
+      select: sum(table.sequentialScansPerSecond)
+      from: PostgresqlTableSample
+      eventId: entityGuid
+      eventName: entityName
+    opentelemetry:
+      select: sum(postgresql.sequential_scans) / sum((endTimestamp - timestamp) / 1000)
+      from: Metric
